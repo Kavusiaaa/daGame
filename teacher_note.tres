@@ -13,3 +13,7 @@ icon = ExtResource("2_icon")
 max_stack = 1
 usable = false
 consumable = false
+is_note = true
+note_title = "Notatka nauczyciela"
+note_body = "Dobrze sobie radzisz na zajęciach.\n\nTa notatka może pomóc przy przyszłych zadaniach."
+note_credits = "— Nauczyciel"

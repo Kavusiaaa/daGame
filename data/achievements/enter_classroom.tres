@@ -10,3 +10,4 @@ title = "Czas na lekcję"
 description = "Odwiedź jedną z sal lekcyjnych."
 icon = ExtResource("2_icon")
 unlocked = false
+reward_coins = 10

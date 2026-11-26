@@ -28,8 +28,11 @@ DialogueManager="*res://scripts/dialogue_manager.gd"
 AchievementManager="*res://scripts/achievement_manager.gd"
 InventoryManager="*res://scripts/inventory_manager.gd"
 InventoryUI="*res://scripts/inventory_ui.gd"
+QuestManager="*res://scripts/quest_manager.gd"
 GameSettings="*res://scripts/game_settings.gd"
 PauseMenu="*res://scripts/pause_menu.gd"
+UIAudio="*res://scripts/ui_audio.gd"
+TutorialState="*res://scripts/tutorial_state.gd"
 
 [display]
 

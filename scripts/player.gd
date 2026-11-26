@@ -12,6 +12,10 @@ var last_key: String = "move_down"
 func _ready() -> void:
 	add_to_group("player")
 	add_to_group("Player")
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	if camera != null:
+		camera.position_smoothing_enabled = true
+		camera.position_smoothing_speed = 7.0
 
 func _input(event: InputEvent) -> void:
 	# Jeśli ruch jest zablokowany (np. podczas rozmowy), ignorujemy wciskanie klawiszy

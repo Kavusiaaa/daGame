@@ -20,6 +20,8 @@ var _selected_category := ItemDefinition.Category.COLLECTIBLE
 var _selected_item_id: StringName = &""
 var _player: Node
 var _lock_held := false
+var _new_note_badge: Label
+var _currency_label: Label
 
 func _ready() -> void:
 	layer = 80
@@ -28,6 +30,7 @@ func _ready() -> void:
 	_resize_panel()
 	InventoryManager.inventory_changed.connect(_refresh)
 	InventoryManager.item_added.connect(_on_item_added)
+	InventoryManager.coins_changed.connect(_on_coins_changed)
 	_refresh()
 
 func _process(_delta: float) -> void:
@@ -70,7 +73,15 @@ func _build_ui() -> void:
 	_toggle.set_script(preload("res://scripts/inventory_icon.gd"))
 	_toggle.tooltip_text = "Ekwipunek"
 	_toggle.pressed.connect(_toggle_panel)
+	_wire_button(_toggle)
 	overlay.add_child(_toggle)
+	_new_note_badge = Label.new()
+	_new_note_badge.text = "!"
+	_new_note_badge.position = Vector2(-27, 13)
+	_new_note_badge.add_theme_color_override("font_color", Color(1.0, 0.35, 0.28))
+	_new_note_badge.add_theme_font_size_override("font_size", 22)
+	_new_note_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toggle.add_child(_new_note_badge)
 
 	_panel = PanelContainer.new()
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -100,26 +111,34 @@ func _build_ui() -> void:
 	title.add_theme_font_size_override("font_size", 25)
 	title.add_theme_color_override("font_color", ACCENT)
 	header.add_child(title)
+	_currency_label = Label.new()
+	_currency_label.text = "MONETY: %d" % InventoryManager.get_coins()
+	_currency_label.add_theme_color_override("font_color", ACCENT)
+	_currency_label.add_theme_font_size_override("font_size", 15)
+	header.add_child(_currency_label)
 	var close := Button.new()
 	close.text = "×"
 	close.custom_minimum_size = Vector2(42, 38)
 	close.pressed.connect(_close_panel)
+	_wire_button(close)
 	header.add_child(close)
 
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 8)
 	content.add_child(tabs)
 	_collectibles_tab = Button.new()
-	_collectibles_tab.text = "Collectibles"
+	_collectibles_tab.text = "Notatki"
 	_collectibles_tab.toggle_mode = true
 	_collectibles_tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_collectibles_tab.pressed.connect(_select_category.bind(ItemDefinition.Category.COLLECTIBLE))
+	_wire_button(_collectibles_tab)
 	tabs.add_child(_collectibles_tab)
 	_gameplay_tab = Button.new()
-	_gameplay_tab.text = "Gameplay Items"
+	_gameplay_tab.text = "Przedmioty"
 	_gameplay_tab.toggle_mode = true
 	_gameplay_tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_gameplay_tab.pressed.connect(_select_category.bind(ItemDefinition.Category.GAMEPLAY))
+	_wire_button(_gameplay_tab)
 	tabs.add_child(_gameplay_tab)
 
 	var scroller := ScrollContainer.new()
@@ -176,6 +195,7 @@ func _build_ui() -> void:
 	_read_button = Button.new()
 	_read_button.text = "Otwórz notatkę"
 	_read_button.pressed.connect(_open_note)
+	_wire_button(_read_button)
 	detail_layout.add_child(_read_button)
 	_note_reader = preload("res://NoteReader.tscn").instantiate() as NoteReader
 	overlay.add_child(_note_reader)
@@ -247,7 +267,8 @@ func _refresh() -> void:
 			child.queue_free()
 	_collectibles_tab.button_pressed = _selected_category == ItemDefinition.Category.COLLECTIBLE
 	_gameplay_tab.button_pressed = _selected_category == ItemDefinition.Category.GAMEPLAY
-	var entries := InventoryManager.get_items(_selected_category)
+	_new_note_badge.visible = InventoryManager.has_unread_notes()
+	var entries: Array[Dictionary] = InventoryManager.get_items(_selected_category)
 	var selection_exists := false
 	for entry in entries:
 		if entry.definition.id == _selected_item_id:
@@ -263,6 +284,7 @@ func _refresh() -> void:
 func _make_slot(definition: InventoryItem, amount: int) -> Control:
 	var slot := Button.new()
 	slot.pressed.connect(_select_item.bind(definition.id))
+	_wire_button(slot)
 	slot.gui_input.connect(_on_slot_gui_input.bind(definition.id))
 	slot.set_meta("item_id", definition.id)
 	slot.custom_minimum_size = Vector2(112, 132)
@@ -327,12 +349,13 @@ func _select_item(item_id: StringName) -> void:
 func _on_slot_gui_input(event: InputEvent, item_id: StringName) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and event.double_click:
 		_select_item(item_id)
-		if item_id == &"teacher_note" and InventoryManager.has_item(item_id):
+		var definition: InventoryItem = InventoryManager.get_definition(item_id)
+		if definition != null and definition.is_note and InventoryManager.has_item(item_id):
 			_open_note()
 		get_viewport().set_input_as_handled()
 
 func _update_details() -> void:
-	var definition := InventoryManager.get_definition(_selected_item_id)
+	var definition: InventoryItem = InventoryManager.get_definition(_selected_item_id)
 	if definition == null or not InventoryManager.has_item(_selected_item_id):
 		_details_title.text = "Wybierz przedmiot"
 		_details_description.text = ""
@@ -340,10 +363,10 @@ func _update_details() -> void:
 		return
 	_details_title.text = definition.display_name
 	_details_description.text = definition.description
-	_read_button.visible = definition.id == &"teacher_note"
+	_read_button.visible = definition.is_note
 
 func _on_item_added(item_id: StringName, _amount: int) -> void:
-	var definition := InventoryManager.get_definition(item_id)
+	var definition: InventoryItem = InventoryManager.get_definition(item_id)
 	if definition != null and (definition.categories & ItemDefinition.Category.COLLECTIBLE) != 0:
 		_selected_category = ItemDefinition.Category.COLLECTIBLE
 		_selected_item_id = item_id
@@ -354,14 +377,25 @@ func _style(background: Color, border: Color, width: int, radius: int) -> StyleB
 	box.bg_color = background
 	box.border_color = border
 	box.set_border_width_all(width)
-	box.set_corner_radius_all(radius)
+	box.set_corner_radius_all(0)
 	box.content_margin_left = 18
 	box.content_margin_right = 18
 	box.content_margin_top = 16
 	box.content_margin_bottom = 16
 	return box
 
+func _wire_button(button: Button) -> void:
+	button.mouse_entered.connect(UIAudio.play_ui.bind("hover"))
+	button.pressed.connect(UIAudio.play_ui.bind("click"))
+
 func _open_note() -> void:
-	if _selected_item_id == &"teacher_note" and InventoryManager.has_item(_selected_item_id):
+	var definition: InventoryItem = InventoryManager.get_definition(_selected_item_id)
+	if definition != null and definition.is_note and InventoryManager.has_item(_selected_item_id):
+		_note_reader.set_note(definition.note_title, definition.note_body, definition.note_credits, definition.icon)
 		_note_reader.open_note()
+		InventoryManager.mark_note_read(_selected_item_id)
 		AchievementManager.unlock_achievement("read_the_note")
+
+func _on_coins_changed(amount: int) -> void:
+	if is_instance_valid(_currency_label):
+		_currency_label.text = "MONETY: %d" % amount

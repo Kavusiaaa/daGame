@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dv1j1sc575w1c" path="res://assets/tiles/RozowaCegla2.png" id="12_ox4go"]
 [ext_resource type="Script" uid="uid://kaag21imcpbx" path="res://dziedziniec.gd" id="16_w6isl"]
 [ext_resource type="Texture2D" uid="uid://86f3ekyu4ft3" path="res://assets/tiles/Dachdziedziniec.png" id="17_o5ohq"]
+[ext_resource type="Script" path="res://school.gd" id="18_school"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qt6c6"]
 texture = ExtResource("2_ryrou")
@@ -137,6 +138,7 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_bx6cq")
 
 [node name="Piętro 1" type="Node2D" unique_id=423429178]
+script = ExtResource("18_school")
 
 [node name="Player" parent="." unique_id=1354704991 instance=ExtResource("1_4ow0s")]
 editor_description = "67"

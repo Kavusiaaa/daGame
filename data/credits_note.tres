@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory_item.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/achievements/note_credits.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"credits_note"
+display_name = "Lista autorów / Credits"
+description = "Lista osób, bez których nie byłoby tej gry."
+categories = 1
+icon = ExtResource("2_icon")
+max_stack = 1
+is_note = true
+note_title = "Lista autorów / Credits"
+note_body = "Dziękujemy całemu zespołowi za pomysły, grafikę, muzykę, testy i szkolne anegdoty.\n\nNajwiększe podziękowania należą się osobom, które znalazły wszystkie notatki."
+note_credits = "Frycz The Game — projekt zespołowy"

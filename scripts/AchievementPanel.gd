@@ -56,6 +56,8 @@ func _add_row(achievement: AchievementResource) -> void:
 	description.position = Vector2(94, 43)
 	description.size = Vector2(560, 38)
 	description.text = achievement.description if achievement.unlocked else "Nie odblokowano"
+	if achievement.unlocked and achievement.reward_coins > 0:
+		description.text += "\nNagroda: %d monet" % achievement.reward_coins
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.add_theme_color_override("font_color", Color(0.88, 0.87, 0.82))
 	row.add_child(description)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory_item.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/achievements/note_schedule.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"plan_lekcji"
+display_name = "Plan lekcji po zmianach"
+description = "Tablica ogłoszeń chyba nie nadąża za zmianami."
+categories = 1
+icon = ExtResource("2_icon")
+max_stack = 1
+is_note = true
+note_title = "Plan lekcji po zmianach"
+note_body = "Matematyka w sali 1.\nHistoria w sali 2.\n\nWuefista prosi, żeby tym razem przynieść strój. Serio."
+note_credits = "Sekretariat — wersja robocza"

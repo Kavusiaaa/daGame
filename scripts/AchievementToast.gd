@@ -20,6 +20,8 @@ func show_achievement(achievement: AchievementResource) -> void:
 	visible = true
 	_title.text = achievement.title
 	_description.text = achievement.description
+	if achievement.reward_coins > 0:
+		_description.text += "\nNagroda: +%d monet" % achievement.reward_coins
 	_icon.texture = achievement.icon
 	var viewport_size := get_viewport().get_visible_rect().size
 	var target := Vector2(viewport_size.x - 374.0, 24.0)

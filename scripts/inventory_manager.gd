@@ -7,13 +7,17 @@ signal coins_changed(amount: int)
 
 const ItemDefinition = preload("res://scripts/inventory_item.gd")
 const TEACHER_NOTE: InventoryItem = preload("res://teacher_note.tres")
+const EXTRA_NOTES: Array[InventoryItem] = [preload("res://data/math_cheatsheet.tres"), preload("res://data/plan_lekcji.tres"), preload("res://data/tajna_notatka.tres"), preload("res://data/credits_note.tres"), preload("res://data/f1_note.tres"), preload("res://data/f2_note.tres")]
 var _definitions: Dictionary = {}
 var _stacks: Dictionary = {}
 var _claimed_rewards: Dictionary = {}
 var _coins := 0
+var _unread_notes: Dictionary = {}
 
 func _ready() -> void:
 	register_item(TEACHER_NOTE)
+	for definition in EXTRA_NOTES:
+		register_item(definition)
 
 func register_item(definition: InventoryItem) -> bool:
 	if definition == null or definition.id.is_empty():
@@ -31,6 +35,8 @@ func add_item(item_id: StringName, amount: int = 1) -> int:
 	if accepted == 0:
 		return 0
 	_stacks[item_id] = current + accepted
+	if definition.is_note:
+		_unread_notes[item_id] = true
 	item_added.emit(item_id, accepted)
 	inventory_changed.emit()
 	return accepted
@@ -53,6 +59,13 @@ func has_item(item_id: StringName, amount: int = 1) -> bool:
 
 func get_item_count(item_id: StringName) -> int:
 	return int(_stacks.get(item_id, 0))
+
+func mark_note_read(item_id: StringName) -> void:
+	_unread_notes.erase(item_id)
+	inventory_changed.emit()
+
+func has_unread_notes() -> bool:
+	return not _unread_notes.is_empty()
 
 func add_coins(amount: int) -> int:
 	if amount <= 0:

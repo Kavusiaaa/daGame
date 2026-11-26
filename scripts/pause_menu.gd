@@ -104,7 +104,7 @@ func _panel(title_text: String) -> VBoxContainer:
 	style.bg_color = Color(0.10, 0.12, 0.15, 0.98)
 	style.border_color = Color(0.82, 0.68, 0.42)
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
+	style.set_corner_radius_all(0)
 	style.content_margin_left = 26
 	style.content_margin_right = 26
 	style.content_margin_top = 22
@@ -135,7 +135,7 @@ func _button(parent: VBoxContainer, title: String, callback: Callable, disabled 
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		var box := StyleBoxFlat.new()
 		box.bg_color = Color(0.19, 0.22, 0.25) if state == "normal" else Color(0.30, 0.27, 0.20) if state == "hover" else Color(0.12, 0.14, 0.16) if state == "pressed" else Color(0.12, 0.12, 0.13)
-		box.set_corner_radius_all(6)
+		box.set_corner_radius_all(0)
 		button.add_theme_stylebox_override(state, box)
 	button.pressed.connect(callback)
 	parent.add_child(button)

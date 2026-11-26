@@ -10,3 +10,4 @@ title = "Cenna wskazówka"
 description = "Otwórz notatkę od nauczyciela."
 icon = ExtResource("2_icon")
 unlocked = false
+reward_coins = 20

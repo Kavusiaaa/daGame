@@ -38,7 +38,25 @@
           ]
         }
       ],
+      "notes": [
+        {
+          "id": "credits_note",
+          "position": [
+            -100,
+            80
+          ]
+        }
+      ],
       "npcs": [
+        {
+          "name": "Kolega z klasy",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "classmate_room1"
+        },
         {
           "name": "Nauczyciel",
           "scene": "res://npc.tscn",
@@ -112,7 +130,25 @@
           ]
         }
       ],
+      "notes": [
+        {
+          "id": "tajna_notatka",
+          "position": [
+            130,
+            80
+          ]
+        }
+      ],
       "npcs": [
+        {
+          "name": "Przewodniczący Samorządu",
+          "scene": "res://npc.tscn",
+          "position": [
+            118,
+            -55
+          ],
+          "dialogue_id": "council_room2"
+        },
         {
           "name": "Nauczyciel",
           "scene": "res://npc.tscn",
@@ -122,6 +158,662 @@
           ]
         }
       ]
+    },
+    "classroom_001": {
+      "name": "Room 001",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_001",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 001",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_001_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 001 mamy dziś historia. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: historia."
+            }
+          ]
+        }
+      ]
+    },
+    "classroom_002": {
+      "name": "Room 002",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_002",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 002",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_002_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 002 mamy dziś biologia. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: biologia."
+            }
+          ]
+        }
+      ]
+    },
+    "classroom_003": {
+      "name": "Room 003",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_003",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 003",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_003_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 003 mamy dziś polski. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: polski."
+            }
+          ]
+        }
+      ]
+    },
+    "classroom_004": {
+      "name": "Room 004",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_004",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 004",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_004_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 004 mamy dziś chemia. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: chemia."
+            }
+          ]
+        }
+      ]
+    },
+    "classroom_101": {
+      "name": "Room 101",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_101",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 101",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_101_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 101 mamy dziś geografia. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: geografia."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor1.tscn"
+    },
+    "classroom_102": {
+      "name": "Room 102",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_102",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 102",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_102_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 102 mamy dziś fizyka. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: fizyka."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor1.tscn"
+    },
+    "classroom_103": {
+      "name": "Room 103",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_103",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 103",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_103_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 103 mamy dziś angielski. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: angielski."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor1.tscn"
+    },
+    "classroom_104": {
+      "name": "Room 104",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_104",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 104",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_104_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 104 mamy dziś informatyka. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: informatyka."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor1.tscn"
+    },
+    "classroom_201": {
+      "name": "Room 201",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_201",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 201",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_201_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 201 mamy dziś muzyka. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: muzyka."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor2.tscn"
+    },
+    "classroom_202": {
+      "name": "Room 202",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_202",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 202",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_202_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 202 mamy dziś plastyka. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: plastyka."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor2.tscn"
+    },
+    "classroom_203": {
+      "name": "Room 203",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_203",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 203",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_203_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 203 mamy dziś WOS. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: WOS."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor2.tscn"
+    },
+    "classroom_204": {
+      "name": "Room 204",
+      "spawn": [
+        0,
+        150
+      ],
+      "exit_position": [
+        240,
+        0
+      ],
+      "return_spawn": "RoomReturn01",
+      "furniture": [
+        {
+          "name": "Desk",
+          "scene": "res://table.tscn",
+          "position": [
+            -48,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note_room_204",
+          "position": [
+            120,
+            80
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Uczeń sali 204",
+          "scene": "res://npc.tscn",
+          "position": [
+            -118,
+            -55
+          ],
+          "dialogue_id": "room_204_student",
+          "dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "W sali 204 mamy dziś matematyka. Zostawiłem tu notatkę do sprawdzianu."
+            }
+          ],
+          "return_dialogue": [
+            {
+              "speaker": "Uczeń",
+              "text": "Powodzenia! Ja wracam do powtórki z przedmiotu: matematyka."
+            }
+          ]
+        }
+      ],
+      "return_scene": "res://school_floor2.tscn"
     }
   }
 }

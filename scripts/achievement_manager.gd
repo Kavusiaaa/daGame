@@ -17,6 +17,9 @@ var _panel: Control
 var _toast_queue: Array[AchievementResource] = []
 var _toast_active := false
 var _previous_paused := false
+var _achievement_button: Button
+var _achievement_badge: Label
+var _has_unseen := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -28,12 +31,36 @@ func _ready() -> void:
 	add_child(_ui_layer)
 	_panel = PANEL_SCENE.instantiate() as Control
 	_ui_layer.add_child(_panel)
+	_achievement_button = Button.new()
+	_achievement_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_achievement_button.position = Vector2(-142, 18)
+	_achievement_button.custom_minimum_size = Vector2(54, 54)
+	_achievement_button.text = "J"
+	_achievement_button.tooltip_text = "Osiągnięcia"
+	_achievement_button.process_mode = Node.PROCESS_MODE_ALWAYS
+	_achievement_button.pressed.connect(_toggle_panel)
+	_achievement_button.pressed.connect(UIAudio.play_ui.bind("click"))
+	_achievement_button.mouse_entered.connect(UIAudio.play_ui.bind("hover"))
+	_ui_layer.add_child(_achievement_button)
+	_achievement_badge = Label.new()
+	_achievement_badge.text = "!"
+	_achievement_badge.position = Vector2(36, -10)
+	_achievement_badge.add_theme_color_override("font_color", Color(1.0, 0.35, 0.28))
+	_achievement_badge.add_theme_font_size_override("font_size", 22)
+	_achievement_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_achievement_button.add_child(_achievement_badge)
+	_refresh_badge()
 	achievement_unlocked.connect(_on_achievement_unlocked)
 
 func _input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
-	if event.is_action_pressed("achievements"):
+	if DialogueManager.is_active() and (_panel == null or not _panel.visible):
+		return
+	if _panel != null and _panel.visible and (event.is_action_pressed("inventory") or event.is_action_pressed("pause") or (event is InputEventKey and event.pressed and event.keycode in [KEY_ENTER, KEY_KP_ENTER])):
+		_close_panel()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("achievements"):
 		_toggle_panel()
 		get_viewport().set_input_as_handled()
 	elif _panel != null and _panel.visible and event.is_action_pressed("pause"):
@@ -54,7 +81,11 @@ func unlock_achievement(achievement_id: String) -> void:
 	if achievement.unlocked:
 		return
 	achievement.unlocked = true
+	_has_unseen = true
+	_refresh_badge()
 	_save_unlocked()
+	if achievement.reward_coins > 0:
+		InventoryManager.grant_coins_once(StringName("achievement_" + achievement.id), achievement.reward_coins)
 	achievement_unlocked.emit(achievement)
 
 func is_unlocked(achievement_id: String) -> bool:
@@ -91,13 +122,24 @@ func _toggle_panel() -> void:
 	if _panel.visible:
 		_close_panel()
 	else:
+		InventoryUI.close_from_manager()
 		_previous_paused = get_tree().paused
 		_panel.visible = true
+		_has_unseen = false
+		_refresh_badge()
 		get_tree().paused = true
+
+func _process(_delta: float) -> void:
+	if is_instance_valid(_achievement_button):
+		_achievement_button.visible = not DialogueManager.is_active()
 
 func _close_panel() -> void:
 	_panel.visible = false
 	get_tree().paused = _previous_paused
+
+func _refresh_badge() -> void:
+	if is_instance_valid(_achievement_badge):
+		_achievement_badge.visible = _has_unseen
 
 func _on_achievement_unlocked(achievement: AchievementResource) -> void:
 	_toast_queue.append(achievement)

@@ -35,11 +35,12 @@ func _process(_delta: float) -> void:
 			for line in lines:
 				if str(line.get("speaker", "")) == "Woźny":
 					line["speaker"] = npc_name
-		DialogueManager.start_dialogue(npc_name, lines, player_near, dialogue_id)
+		DialogueManager.start_dialogue(npc_name, lines, player_near, dialogue_id, self)
 
 func _on_dialogue_completed(completed_dialogue_id: StringName, _player: Node) -> void:
 	if completed_dialogue_id != dialogue_id:
 		return
+	QuestManager.on_dialogue_completed(completed_dialogue_id)
 	dialogue_completed = true
 	has_met_npc = true
 	if dialogue_id == &"teacher_note_dialogue":

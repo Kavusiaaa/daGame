@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Itemy/notatka_pixel.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"f2_note"
+display_name = "Raport z pracowni"
+description = "Zapis znaleziony w szkolnym korytarzu."
+icon = ExtResource("2")
+is_note = true
+note_title = "Raport z pracowni"
+note_body = "Ten zapis jest częścią historii o szkolnym dzwonku."
